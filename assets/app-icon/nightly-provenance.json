@@ -1,0 +1,15 @@
+{
+  "schema": "craft-nightly-icon-provenance/v1",
+  "app": "pdfcraft",
+  "channel": "nightly-v1",
+  "source": {
+    "master": "assets/app-icon/pdfcraft-1024.png",
+    "note": "Atelier Seal: the nightly files are byte copies of the stable Atelier Seal icon (upstream derives a darker variant of its own icon, which Atelier does not ship)."
+  },
+  "outputs": {
+    "pdfcraft-nightly.png": "copy of hicolor/256x256/apps/ai.storyteller.pdfcraft.png",
+    "pdfcraft-nightly-1024.png": "copy of pdfcraft-1024.png",
+    "pdfcraft-nightly.ico": "copy of pdfcraft.ico",
+    "pdfcraft-nightly.icns": "copy of pdfcraft.icns"
+  }
+}
