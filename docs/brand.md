@@ -16,8 +16,9 @@ for recovery (`~/Library/Application Support/Atelier Seal/Recovery`, `%LOCALAPPD
 automation ids, the `ai.storyteller.pdfcraft` app id and icon file names in packaging, the settings
 folder (eframe storage under "PdfCraft"), the single-instance socket folder, portable-mode markers
 (`PdfCraft.portable`, `PdfCraftData`), Windows registry keys and ProgIDs (`PdfCraft.Document`),
-environment variables (`PDFCRAFT_*`), the HTTP user agent, the widget function names
-(`artcraft_logo`, `artcraft_mark`, now drawing Atelier's marks), and the docs under `docs/`.
+environment variables (`PDFCRAFT_*`), the HTTP user agent, the agent folder
+(`Documents/ArtCraft/Agents/PdfCraft`, set by the shared agent code), the nightly version line
+(`PdfCraft <version> (nightly-v1)`, which the launcher reads), and the docs under `docs/`.
 
 ## Where the name lives
 
@@ -25,12 +26,12 @@ environment variables (`PDFCRAFT_*`), the HTTP user agent, the widget function n
 |---|---|
 | The constants and the translation rewrite | `crates/ui-egui/src/identity.rs` (`PRODUCT`, `UPSTREAM`, `rewrite`, `retired`) |
 | Our own strings, with translations | `crates/ui-egui/src/i18n/brand.tsv` (added to each catalog as it loads; the upstream `.tsv` catalogs stay untouched) |
-| Where the rewrite runs | `crates/ui-egui/src/i18n/catalog.rs` (`parse_entries`, `with_plain`) and `i18n/mod.rs` (`LangInfo::catalog`) |
+| Where the rewrite runs | `crates/ui-egui/src/i18n.rs` (`CATALOGS`, through `identity::branded`) |
 | English UI strings | literal `"Atelier Seal"` in `crates/ui-egui/src`, `apps/` and the Help command labels in `crates/engine/src/commands.rs` |
 | Links | `crates/engine/src/links.rs` |
-| Atelier mark and wordmark | `assets/brand/*.svg`, drawn by `crates/ui-egui/src/widgets.rs` |
-| Update check | `apps/pdfcraft/src/updates.rs` (`LATEST`), `crates/ui-egui/src/updates.rs` (`RELEASES_PAGE`) |
-| Recovery folder | `crates/ui-egui/src/recovery.rs` |
+| Atelier mark and wordmark | `assets/brand/*.svg`, drawn by `crates/ui-egui/src/brand.rs` (home screen) and `crates/ui-egui/src/dialogs/about.rs` (About) |
+| Update check | `crates/ui-egui/src/lib.rs` (`UPDATE_APP`, this repository), `crates/ui-egui/src/platform/updates.rs` (`RELEASES_PAGE`) |
+| Recovery and dictionary folders | `crates/ui-egui/src/persist/recovery.rs` |
 | Windows file properties | `apps/pdfcraft/build.rs`, `apps/pdfcraft-cli/build.rs` |
 | macOS bundle | `packaging/macos/Info.plist.in` (display name, copyright; identifier unchanged) |
 | Windows installer | `packaging/windows/pdfcraft.wxs` (names, manufacturer, links, install folder, context menu; registry keys and upgrade code unchanged) |
@@ -46,3 +47,6 @@ offers PdfCraft's downloads.
 Still upstream's name, for later passes: messages from the engine and other library crates, and
 the `docs/` manuals. For the packaging pass (real installers): the macOS `.app` bundle and DMG
 names (`packaging/macos/package.sh`), the DMG background, and the package scripts' file names.
+The Nightly channel's packaging (`packaging/*/nightly*`, the Nightly names in `flatpak-bundle.sh` and
+`package.sh`) keeps upstream's names: its workflows run only in storytold/pdfcraft. Its icons are
+copies of the stable Atelier Seal icon.
